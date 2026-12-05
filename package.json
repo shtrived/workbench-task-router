@@ -1,0 +1,67 @@
+{
+  "name": "workbench-task-router",
+  "displayName": "Workbench Task Router",
+  "description": "One VS Code panel for local models, coding harnesses, and reviewed cloud handoffs.",
+  "publisher": "shtrived",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {"type": "git", "url": "https://github.com/shtrived/workbench-task-router.git"},
+  "bugs": {"url": "https://github.com/shtrived/workbench-task-router/issues"},
+  "homepage": "https://github.com/shtrived/workbench-task-router#readme",
+  "engines": {"vscode": "^1.85.0", "node": ">=18"},
+  "categories": ["Other"],
+  "extensionKind": ["ui"],
+  "main": "./extension.js",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check extension.js && node --check router.js && node --check local-model.js && node --check view.js",
+    "package": "python3 package_vsix.py workbench-task-router.vsix"
+  },
+  "activationEvents": ["onView:workbenchRouter.tasks", "onCommand:workbenchRouter.open"],
+  "capabilities": {
+    "untrustedWorkspaces": {"supported": false, "description": "Configured adapters can execute tools in the workspace."},
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [{"command": "workbenchRouter.open", "title": "Workbench Task Router: Open"}],
+    "viewsContainers": {
+      "activitybar": [{"id": "workbenchRouter", "title": "Task Router", "icon": "activity.svg"}]
+    },
+    "views": {
+      "workbenchRouter": [{"id": "workbenchRouter.tasks", "name": "Task Router", "type": "webview"}]
+    },
+    "configuration": {
+      "title": "Workbench Task Router",
+      "properties": {
+        "workbenchRouter.localEndpoint": {
+          "type": "string", "default": "", "scope": "machine",
+          "description": "Optional HTTP loopback endpoint ending in /v1 for local, text-only model requests."
+        },
+        "workbenchRouter.localModel": {
+          "type": "string", "default": "", "scope": "machine",
+          "description": "Exact model ID exposed by the configured local endpoint."
+        },
+        "workbenchRouter.localKeyEnv": {
+          "type": "string", "default": "", "scope": "machine",
+          "description": "Optional name of an environment variable containing the local endpoint token."
+        },
+        "workbenchRouter.adapters": {
+          "type": "object", "default": {}, "scope": "machine",
+          "description": "User-level coding, review and automation adapters. Each has an absolute command, an array of literal arguments or whole-argument placeholders, and optional label, model, skill, and check.",
+          "additionalProperties": false,
+          "properties": {
+            "coding": {"type": "object"},
+            "review": {"type": "object"},
+            "automation": {"type": "object"}
+          }
+        },
+        "workbenchRouter.providerTerminals": {
+          "type": "object", "default": {}, "scope": "machine",
+          "description": "Optional Codex or Claude Code terminal profiles. Each uses an absolute command and static arguments. Approved draft text is never passed to the terminal automatically.",
+          "additionalProperties": false,
+          "properties": {"codex": {"type": "object"}, "claude": {"type": "object"}}
+        }
+      }
+    }
+  }
+}

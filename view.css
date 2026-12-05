@@ -1,0 +1,24 @@
+[hidden] { display: none !important; }
+body { padding: 12px; font-family: var(--vscode-font-family); font-size: var(--vscode-font-size); color: var(--vscode-foreground); }
+form, details { display: grid; gap: 8px; }
+label { display: block; font-weight: 600; margin-top: 3px; }
+textarea, select, button { box-sizing: border-box; font: inherit; }
+textarea, select { width: 100%; padding: 6px; border: 1px solid var(--vscode-input-border, var(--vscode-panel-border)); background: var(--vscode-input-background); color: var(--vscode-input-foreground); }
+textarea { resize: vertical; min-height: 55px; }
+:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 2px; }
+button { border: 1px solid transparent; border-radius: 3px; padding: 5px 10px; background: var(--vscode-button-background); color: var(--vscode-button-foreground); cursor: pointer; }
+button:hover { background: var(--vscode-button-hoverBackground); }
+button:disabled { opacity: .6; cursor: default; }
+.secondary { background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); }
+.secondary:hover { background: var(--vscode-button-secondaryHoverBackground); }
+.actions { display: flex; gap: 6px; }
+.panel, details { border-top: 1px solid var(--vscode-panel-border); margin-top: 12px; padding-top: 8px; }
+summary { cursor: pointer; font-weight: 650; }
+details label, details button { margin-top: 8px; }
+p { line-height: 1.45; }
+#status { font-weight: 650; margin: 3px 0 6px; }
+#route { white-space: pre-line; color: var(--vscode-descriptionForeground); font-size: .95em; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 25vh; overflow: auto; background: var(--vscode-textCodeBlock-background); border: 1px solid var(--vscode-panel-border); padding: 7px; }
+h2 { font-size: 1em; }
+ul { padding-left: 16px; }
+li { margin: 5px 0; }

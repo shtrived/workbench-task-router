@@ -1,0 +1,32 @@
+{
+  // Replace each executable with an absolute path on your machine.
+  // Configure each underlying agent and its egress policy first.
+  "workbenchRouter.localEndpoint": "http://127.0.0.1:11434/v1",
+  "workbenchRouter.localModel": "your-local-model",
+  "workbenchRouter.adapters": {
+    "coding": {
+      "label": "OpenCode",
+      "command": "/absolute/path/to/opencode",
+      "args": ["run", "--model", "{model}", "--", "{task}"],
+      "model": "local/your-coding-model",
+      "check": { "command": "/absolute/path/to/npm", "args": ["test"] }
+    },
+    "review": {
+      // Supply a read-only wrapper if you want that boundary enforced.
+      "label": "Review runner",
+      "command": "/absolute/path/to/review-runner",
+      "args": ["{workspace}", "{task}"]
+    },
+    "automation": {
+      "label": "Hermes",
+      "command": "/absolute/path/to/hermes",
+      "args": ["-m", "{model}", "--skills", "{skill}", "-z", "{task}"],
+      "model": "your-local-model",
+      "skill": "codebase-inspection"
+    }
+  },
+  "workbenchRouter.providerTerminals": {
+    "codex": { "command": "/absolute/path/to/codex", "args": ["--sandbox", "read-only"] },
+    "claude": { "command": "/absolute/path/to/claude", "args": ["--permission-mode", "plan"] }
+  }
+}
